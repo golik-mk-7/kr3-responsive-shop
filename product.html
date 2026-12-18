@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Котёнок Барсик - рыжий мейн-кун в питомнике Marydivita">
+    <title>Барсик - Питомник Marydivita</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Перейти к основному содержимому</a>
+
+    <header class="site-header">
+        <div class="site-header__inner">
+            <a href="index.html" class="site-logo" aria-label="Marydivita - на главную">
+                <img src="images/logo.svg" alt="Логотип питомника Marydivita" class="site-logo__img" width="80" height="80">
+            </a>
+            <nav class="site-nav" aria-label="Основная навигация">
+                <button class="nav-toggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav-list">
+                    <span class="nav-toggle__icon"></span>
+                </button>
+                <ul class="site-nav__list" id="nav-list">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="catalog.html">Каталог</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+            <a href="index.html">Главная</a>
+            <a href="catalog.html">Каталог</a>
+            <span>Барсик</span>
+        </nav>
+
+        <section class="section">
+            <div class="product-detail">
+                <div class="product-detail__gallery">
+                    <picture>
+                        <source media="(max-width: 479px)" srcset="images/cat-1-mobile.jpg">
+                        <source media="(max-width: 959px)" srcset="images/cat-1-480.jpg">
+                        <img 
+                            src="images/cat-1-960.jpg"
+                            srcset="images/cat-1-480.jpg 480w, images/cat-1-960.jpg 960w"
+                            sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
+                            alt="Котёнок Барсик - рыжий мейн-кун крупным планом"
+                            class="product-detail__image"
+                            width="960"
+                            height="720"
+                        >
+                    </picture>
+                </div>
+
+                <div class="product-detail__info">
+                    <h1>Барсик</h1>
+                    <p class="product-detail__price">100 000 ₽</p>
+                    <p class="product-detail__description">
+                        Рыжий мейн-кун, 3 месяца. Здоровый, игривый котёнок с отличной родословной. 
+                        Привит, приучен к лотку и когтеточке.
+                    </p>
+
+                    <div class="product-detail__actions">
+                        <button type="button" class="button" data-product="Барсик" data-open-dialog>
+                            Заказать
+                        </button>
+                        <a href="order.html" class="button button--secondary">Оформить заявку</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" aria-labelledby="specs-title">
+            <h2 id="specs-title">Характеристики</h2>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Прокручиваемая таблица характеристик">
+                <table class="product-table">
+                    <caption>Подробные характеристики котёнка Барсик</caption>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Порода</th>
+                            <td>Мейн-кун</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Возраст</th>
+                            <td>3 месяца</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Пол</th>
+                            <td>Мальчик</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Окрас</th>
+                            <td>Рыжий табби</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Вес</th>
+                            <td>2.5 кг</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Прививки</th>
+                            <td>Да, полный курс</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Документы</th>
+                            <td>Ветпаспорт, метрика РКФ</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Родители</th>
+                            <td>Чемпионы выставок</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="section" aria-labelledby="care-title">
+            <h2 id="care-title">Уход и содержание</h2>
+            <ul class="care-list">
+                <li>Регулярное расчёсывание 2-3 раза в неделю</li>
+                <li>Качественный корм премиум-класса</li>
+                <li>Активные игры и пространство для лазания</li>
+                <li>Ежегодный ветеринарный осмотр</li>
+            </ul>
+        </section>
+    </main>
+
+    <dialog id="order-dialog" class="order-dialog" aria-labelledby="dialog-title">
+        <form id="quick-order-form" method="dialog">
+            <h2 id="dialog-title">Быстрая заявка</h2>
+            <button type="button" id="close-order-dialog" class="dialog-close" aria-label="Закрыть">×</button>
+            
+            <div class="field">
+                <label for="quick-name">Имя</label>
+                <input type="text" id="quick-name" name="name" required>
+            </div>
+
+            <div class="field">
+                <label for="quick-email">E-mail</label>
+                <input type="email" id="quick-email" name="email" required>
+            </div>
+
+            <div class="field">
+                <label for="quick-product">Выбранный котёнок</label>
+                <input type="text" id="quick-product" name="product" readonly>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="button">Отправить</button>
+                <button type="button" id="cancel-order" class="button button--secondary">Отмена</button>
+            </div>
+        </form>
+    </dialog>
+
+    <footer class="site-footer">
+        <p>© 2026 Питомник Marydivita. Все права защищены котиками.</p>
+        <p>Дисциплина: Фронтенд и бэкенд разработка</p>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

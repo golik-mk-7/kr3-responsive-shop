@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Каталог котят питомника Marydivita">
+    <title>Каталог - Питомник Marydivita</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Перейти к основному содержимому</a>
+
+    <header class="site-header">
+        <div class="site-header__inner">
+            <a href="index.html" class="site-logo" aria-label="Marydivita - на главную">
+                <img src="images/logo.svg" alt="Логотип питомника Marydivita" class="site-logo__img" width="80" height="80">
+            </a>
+            <nav class="site-nav" aria-label="Основная навигация">
+                <button class="nav-toggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav-list">
+                    <span class="nav-toggle__icon"></span>
+                </button>
+                <ul class="site-nav__list" id="nav-list">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="catalog.html" aria-current="page">Каталог</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <!-- Хлебные крошки -->
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+            <a href="index.html">Главная</a>
+            <span>Каталог</span>
+        </nav>
+
+        <section class="section">
+            <h1>Каталог котят</h1>
+            <p>Выберите котёнка из нашего каталога. Используйте фильтры для поиска.</p>
+        </section>
+
+        <div class="catalog-layout">
+            <!-- Боковой фильтр -->
+            <aside class="catalog-filters" aria-label="Фильтры каталога">
+                <form class="filters-form" id="filters-form">
+                    <fieldset>
+                        <legend>Категория</legend>
+                        <label>
+                            <input type="checkbox" name="category" value="popular" checked>
+                            Популярные
+                        </label>
+                        <label>
+                            <input type="checkbox" name="category" value="new">
+                            Новинки
+                        </label>
+                        <label>
+                            <input type="checkbox" name="category" value="sale">
+                            Со скидкой
+                        </label>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Цена</legend>
+                        <label>
+                            От:
+                            <input type="number" name="price-min" min="0" placeholder="0">
+                        </label>
+                        <label>
+                            До:
+                            <input type="number" name="price-max" min="0" placeholder="300000">
+                        </label>
+                    </fieldset>
+
+                    <button type="submit" class="button">Применить фильтры</button>
+                </form>
+            </aside>
+
+            <!-- Список товаров -->
+            <section class="catalog-products">
+                <div class="product-grid">
+                    <article class="product-card">
+                        <img src="images/cat-1.jpg" alt="Котёнок Барсик - рыжий мейн-кун" class="product-card__image" width="640" height="480" loading="lazy">
+                        <h3>Барсик</h3>
+                        <p>Рыжий мейн-кун, 3 месяца</p>
+                        <p class="product-card__price">100 000 ₽</p>
+                        <a href="product.html?id=1" class="button">Подробнее</a>
+                    </article>
+
+                    <article class="product-card">
+                        <img src="images/cat-2.jpg" alt="Котёнок Мурка - серая британка" class="product-card__image" width="640" height="480" loading="lazy">
+                        <h3>Мурка</h3>
+                        <p>Серая британка, 2 месяца</p>
+                        <p class="product-card__price">150 000 ₽</p>
+                        <a href="product.html?id=2" class="button">Подробнее</a>
+                    </article>
+
+                    <article class="product-card">
+                        <img src="images/cat-3.jpg" alt="Котёнок Симба - белый перс" class="product-card__image" width="640" height="480" loading="lazy">
+                        <h3>Симба</h3>
+                        <p>Белый перс, 4 месяца</p>
+                        <p class="product-card__price">200 000 ₽</p>
+                        <a href="product.html?id=3" class="button">Подробнее</a>
+                    </article>
+
+                    <article class="product-card">
+                        <img src="images/cat-4.jpg" alt="Котёнок Луна - чёрная британка" class="product-card__image" width="640" height="480" loading="lazy">
+                        <h3>Луна</h3>
+                        <p>Чёрная британка, 3 месяца</p>
+                        <p class="product-card__price">120 000 ₽</p>
+                        <a href="product.html?id=4" class="button">Подробнее</a>
+                    </article>
+
+                    <article class="product-card">
+                        <img src="images/cat-5.jpg" alt="Котёнок Марсик - рыжий перс" class="product-card__image" width="640" height="480" loading="lazy">
+                        <h3>Марсик</h3>
+                        <p>Рыжий перс, 2 месяца</p>
+                        <p class="product-card__price">180 000 ₽</p>
+                        <a href="product.html?id=5" class="button">Подробнее</a>
+                    </article>
+
+                    <article class="product-card">
+                        <img src="images/cat-6.jpg" alt="Котёнок Вискас - серый мейн-кун" class="product-card__image" width="640" height="480" loading="lazy">
+                        <h3>Вискас</h3>
+                        <p>Серый мейн-кун, 4 месяца</p>
+                        <p class="product-card__price">110 000 ₽</p>
+                        <a href="product.html?id=6" class="button">Подробнее</a>
+                    </article>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2026 Питомник Marydivita. Все права защищены котиками.</p>
+        <p>Дисциплина: Фронтенд и бэкенд разработка</p>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Питомник котиков Marydivita - котята с любовью и заботой">
+    <title>Питомник Marydivita - Главная</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <!-- Skip link для доступности -->
+    <a href="#main-content" class="skip-link">Перейти к основному содержимому</a>
+
+    <!-- Шапка сайта -->
+    <header class="site-header">
+        <div class="site-header__inner">
+            <a href="index.html" class="site-logo" aria-label="Marydivita - на главную">
+                <img src="images/logo.svg" alt="Логотип питомника Marydivita" class="site-logo__img" width="80" height="80">
+            </a>
+            <nav class="site-nav" aria-label="Основная навигация">
+                <button class="nav-toggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav-list">
+                    <span class="nav-toggle__icon"></span>
+                </button>
+                <ul class="site-nav__list" id="nav-list">
+                    <li><a href="index.html" aria-current="page">Главная</a></li>
+                    <li><a href="catalog.html">Каталог</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <!-- Hero секция -->
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="hero__content">
+                <p class="eyebrow">ПИТОМНИК MARYDIVITA</p>
+                <h1 id="hero-title">Котята с любовью и заботой</h1>
+                <p class="hero__lead">
+                    В нашем питомнике царит атмосфера любви и заботы, где каждый котёнок растёт в тёплой и дружелюбной обстановке.
+                </p>
+                <a href="#popular" class="button">Перейти к котикам</a>
+            </div>
+        </section>
+
+        <!-- Преимущества -->
+        <section class="section" id="advantages" aria-labelledby="advantages-title">
+            <h2 id="advantages-title">Преимущества нашего питомника</h2>
+            <ul class="advantages-list">
+                <li>Здоровые котята с документами</li>
+                <li>Профессиональная забота и воспитание</li>
+                <li>Помощь в адаптации и уходе</li>
+                <li>Пожизненная поддержка владельцев</li>
+                <li>Много котиков!</li>
+            </ul>
+        </section>
+
+        <!-- Адаптивные изображения - демо секция -->
+        <section class="section" aria-labelledby="resp-img-title">
+            <h2 id="resp-img-title" class="eyebrow">АДАПТИВНЫЕ ИЗОБРАЖЕНИЯ</h2>
+            <p>Браузер выбирает подходящее изображение по ширине экрана и плотности пикселей.</p>
+            
+            <picture>
+                <source media="(max-width: 479px)" srcset="images/cat-mobile.jpg">
+                <source media="(max-width: 959px)" srcset="images/cat-480.jpg">
+                <img 
+                    src="images/cat-960.jpg"
+                    srcset="images/cat-480.jpg 480w, images/cat-960.jpg 960w"
+                    sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
+                    alt="Котёнок породы мейн-кун в питомнике Marydivita"
+                    class="resp-img-demo__image"
+                    width="960"
+                    height="640"
+                    loading="lazy"
+                >
+            </picture>
+            
+            <p class="resp-img-demo__caption">
+                Проверка: DevTools → Network → фильтр «Img», меняйте ширину окна.
+            </p>
+        </section>
+
+        <!-- Популярные котики -->
+        <section class="section" id="popular" aria-labelledby="popular-title">
+            <h2 id="popular-title">Популярные котики</h2>
+            <div class="product-grid">
+                <!-- Карточка 1 -->
+                <article class="product-card">
+                    <img src="images/cat-1.jpg" alt="Котёнок Барсик - рыжий мейн-кун" class="product-card__image" width="640" height="480" loading="lazy">
+                    <h3>Барсик</h3>
+                    <p>Рыжий мейн-кун, 3 месяца</p>
+                    <p class="product-card__price">100 000 ₽</p>
+                    <a href="product.html?id=1" class="button">Подробнее</a>
+                </article>
+
+                <!-- Карточка 2 -->
+                <article class="product-card">
+                    <img src="images/cat-2.jpg" alt="Котёнок Мурка - серая британка" class="product-card__image" width="640" height="480" loading="lazy">
+                    <h3>Мурка</h3>
+                    <p>Серая британка, 2 месяца</p>
+                    <p class="product-card__price">150 000 ₽</p>
+                    <a href="product.html?id=2" class="button">Подробнее</a>
+                </article>
+
+                <!-- Карточка 3 -->
+                <article class="product-card">
+                    <img src="images/cat-3.jpg" alt="Котёнок Симба - белый перс" class="product-card__image" width="640" height="480" loading="lazy">
+                    <h3>Симба</h3>
+                    <p>Белый перс, 4 месяца</p>
+                    <p class="product-card__price">200 000 ₽</p>
+                    <a href="product.html?id=3" class="button">Подробнее</a>
+                </article>
+            </div>
+        </section>
+
+        <!-- Форма заявки -->
+        <section class="section" id="request" aria-labelledby="request-title">
+            <h2 id="request-title">Оформление заявки</h2>
+            <form class="request-form" id="order-form" novalidate>
+                <div class="field">
+                    <label for="name">Имя</label>
+                    <input type="text" id="name" name="name" required autocomplete="name">
+                </div>
+
+                <div class="field">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" name="email" required autocomplete="email">
+                </div>
+
+                <div class="field">
+                    <label for="phone">Телефон</label>
+                    <input type="tel" id="phone" name="phone" required autocomplete="tel" placeholder="+7 (900) 000-00-00">
+                </div>
+
+                <div class="field">
+                    <label for="date">Дата связи</label>
+                    <input type="date" id="date" name="date" required>
+                </div>
+
+                <div class="field field--full">
+                    <label for="topic">Тема заявки</label>
+                    <select id="topic" name="topic" required>
+                        <option value="">Выберите тему</option>
+                        <option value="order">Заказ котёнка</option>
+                        <option value="consultation">Консультация</option>
+                        <option value="delivery">Доставка</option>
+                    </select>
+                </div>
+
+                <div class="field field--full">
+                    <label for="comment">Комментарий</label>
+                    <textarea id="comment" name="comment" rows="4"></textarea>
+                </div>
+
+                <div class="field field--full">
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="agree" required>
+                        <span>Я согласен на обработку персональных данных</span>
+                    </label>
+                </div>
+
+                <div class="form-actions field--full">
+                    <button type="submit" class="button">Отправить заявку</button>
+                    <p>Все поля обязательны для заполнения</p>
+                </div>
+            </form>
+            <div id="success-message" class="success-message" hidden>
+                <p>Заявка успешно отправлена! Мы свяжемся с вами в ближайшее время.</p>
+            </div>
+        </section>
+
+        <!-- Таблица характеристик -->
+        <section class="section" aria-labelledby="table-title">
+            <h2 id="table-title">Сравнение пород</h2>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Прокручиваемая таблица">
+                <table class="product-table">
+                    <caption>Характеристики популярных пород котят</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Порода</th>
+                            <th scope="col">Возраст</th>
+                            <th scope="col">Вес</th>
+                            <th scope="col">Характер</th>
+                            <th scope="col">Цена</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Мейн-кун</td>
+                            <td>3 месяца</td>
+                            <td>2.5 кг</td>
+                            <td>Дружелюбный, игривый</td>
+                            <td>100 000 ₽</td>
+                        </tr>
+                        <tr>
+                            <td>Британская</td>
+                            <td>2 месяца</td>
+                            <td>1.8 кг</td>
+                            <td>Спокойный, ласковый</td>
+                            <td>150 000 ₽</td>
+                        </tr>
+                        <tr>
+                            <td>Персидская</td>
+                            <td>4 месяца</td>
+                            <td>2.2 кг</td>
+                            <td>Тихий, домашний</td>
+                            <td>200 000 ₽</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Модальное окно -->
+    <dialog id="order-dialog" class="order-dialog" aria-labelledby="dialog-title">
+        <form id="quick-order-form" method="dialog">
+            <h2 id="dialog-title">Быстрая заявка</h2>
+            <button type="button" id="close-order-dialog" class="dialog-close" aria-label="Закрыть">×</button>
+            
+            <div class="field">
+                <label for="quick-name">Имя</label>
+                <input type="text" id="quick-name" name="name" required>
+            </div>
+
+            <div class="field">
+                <label for="quick-email">E-mail</label>
+                <input type="email" id="quick-email" name="email" required>
+            </div>
+
+            <div class="field">
+                <label for="quick-product">Выбранный котёнок</label>
+                <input type="text" id="quick-product" name="product" readonly>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="button">Отправить</button>
+                <button type="button" id="cancel-order" class="button button--secondary">Отмена</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Подвал -->
+    <footer class="site-footer">
+        <p>© 2026 Питомник Marydivita. Все права защищены котиками.</p>
+        <p>Дисциплина: Фронтенд и бэкенд разработка</p>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

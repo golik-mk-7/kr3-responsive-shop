@@ -1,0 +1,175 @@
+/* ==========================================================================
+   MOBILE-FIRST RESPONSIVE CSS
+   --------------------------------------------------------------------------
+   Принцип mobile-first: базовые стили (style.css) написаны для узкого экрана.
+   Этот файл содержит ТОЛЬКО переопределения для более широких экранов.
+   
+   Breakpoints в px — учебное решение для связи с ПЗ №12.
+   В продакшене можно использовать rem (48rem ≈ 768px, 75rem ≈ 1200px).
+   
+   Content-driven breakpoints: значения выбраны там, где контент
+   требует другой компоновки, а не под конкретные устройства.
+   ========================================================================== */
+
+/* ==========================================================================
+   BREAKPOINT 1: min-width: 768px (планшет)
+   --------------------------------------------------------------------------
+   Что меняется:
+   • Навигация: горизонтальная (flex-direction: row)
+   • Hero: центрирование контента
+   • Сетка карточек: 2 колонки
+   • Форма заявки: 2 колонки
+   • Шапка: горизонтальная
+   ========================================================================== */
+@media (min-width: 768px) {
+  /* Шапка: горизонтальная */
+  .site-header__inner {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* Скрываем бургер — показываем меню */
+  .nav-toggle {
+    display: none;
+  }
+
+  .site-nav__list {
+    display: flex;
+    flex-direction: row;
+    width: auto;
+  }
+
+  /* Hero: центрирование */
+  .hero {
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+    text-align: left;
+  }
+
+  .hero__content {
+    margin: 0;
+  }
+
+  /* Преимущества: 2 колонки */
+  .advantages-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Сетка карточек: 2 колонки */
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Страница товара: 2 колонки */
+  .product-detail {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+
+  /* Форма: 2 колонки */
+  .request-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Поля на всю ширину */
+  .field--full {
+    grid-column: 1 / -1;
+  }
+
+  /* Действия формы: горизонтально */
+  .form-actions {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    grid-column: 1 / -1;
+  }
+
+  /* Контакты: 2 колонки */
+  .contacts-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ==========================================================================
+   BREAKPOINT 2: min-width: 1200px (десктоп)
+   --------------------------------------------------------------------------
+   Что меняется:
+   • Каталог: сайдбар + сетка (2 колонки layout)
+   • Фильтр: sticky
+   • Сетка карточек: 3 колонки
+   • Форма: 3 колонки
+   ========================================================================== */
+@media (min-width: 1200px) {
+  /* Каталог: сайдбар + контент */
+  .catalog-layout {
+    grid-template-columns: 280px minmax(0, 1fr);
+  }
+
+  /* Sticky фильтр */
+  .catalog-filters {
+    position: sticky;
+    top: 100px;
+    align-self: start;
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+  }
+
+  /* Сетка карточек: 3 колонки */
+  .product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* Форма: 3 колонки */
+  .request-form {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* Отменяем field--full при 3 колонках */
+  .field--full {
+    grid-column: auto;
+  }
+
+  /* Кнопка всё ещё на всю ширину */
+  .form-actions {
+    grid-column: 1 / -1;
+  }
+
+  /* Преимущества: 3 колонки */
+  .advantages-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ==========================================================================
+   PREFERS-REDUCED-MOTION — уважение к системным настройкам
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================================================
+   ТЁМНАЯ ТЕМА (самостоятельная доработка)
+   ========================================================================== */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #3d2817;
+    --color-text: #f5e6d3;
+    --color-heading: #ffd0a0;
+    --color-surface: #5a3a20;
+    --color-surface-accent: #6b4423;
+    --color-card: #4a2f1a;
+    --color-border: #8a5a2b;
+    --color-muted: #d4a574;
+  }
+}
